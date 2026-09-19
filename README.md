@@ -1,5 +1,14 @@
 # Stacks Project 简体中文版（zh-Hans-CN）
 
+<!-- TRANSLATION-CHOICE-REVIEW -->
+## Translation evidence and expert review
+
+This is an **AI-produced translation**, not an official Stacks Project edition, and it has **not received comprehensive expert human review**. Expert review and corrections by mathematicians working in this language are warmly welcome.
+
+The [human-readable translation-choice log](review/translation-choices/README.md) links exact source and translated passages to terminology evidence, reasons, alternatives, and uncertainties. It distinguishes direct attestation from indirect support and provisional model-informed choices. Its currently published coverage is explicitly bounded; a complete translated corpus is not a claim that every wording choice has been audited.
+
+<!-- /TRANSLATION-CHOICE-REVIEW -->
+
 这是面向中国大陆读者的阶段性累积版。版本 2026.08.30-r15 收入 116 个完整译章，共 5906 页 A4；它不是试译，也不是全书完成或独立中文认证声明。后续完成的章节将继续加入同一中文出版谱系。
 
 ## 当前覆盖
