@@ -18,6 +18,13 @@ Do not add elaborate alternatives where a short, relevant source citation suffic
 
 [Freshly examined evidence cards](evidence-cards.md) lead with the source passage, chosen wording, exact source/target links, and limitations. [Earlier difficult-choice records](chapter-11-notes.md) expose the prior audit without claiming that all its assertions were freshly revalidated. [Machine-readable records](choices.jsonl) and [source identities](sources.json) support the human-readable presentation.
 
+The [Brauer normalization successor](brauer-successor.md) separately records
+31 context-checked occurrences of the attested terminology preference `除环`,
+one punctuation repair, and one remaining English section-reference repair.
+Its [complete occurrence map](brauer-successor-occurrences.jsonl) binds the
+source and target locations. The successor page states its actual release
+status. The valid synonym `斜域` is not classified as a mathematical error.
+
 This first public index covers selected difficult choices in Chapter 11 (Brauer groups), not all choices in all 116 translated chapters. Complete translation, successful TeX builds, and token-count equality are not proof of complete linguistic normalization. No corpus-wide normalization percentage is claimed.
 
 This log concerns translation choices. Proposed errors in the English mathematical source and original additions belong in separate records; terminology evidence is not a proof that a theorem is correct. Exact release text can differ from later audit recommendations. The records below explicitly distinguish those states.
