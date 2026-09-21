@@ -63,3 +63,13 @@ an exact byte-span reconstruction map. GNU FDL 1.2-or-later terms are inherited.
 The existing interconnected HTML reader is a separate delivery pipeline. This
 frozen revision is suitable as its input; this release does not claim that a
 complete public CJK HTML reader has already been deployed.
+
+The [Zenodo version](https://zenodo.org/records/22865712) is now public in the
+existing concept lineage. The [publication receipt](PUBLICATION.json) records
+anonymous byte/hash verification of all seven new GitHub assets, all fifteen
+Zenodo files (including the eight inherited files), and the frozen source blobs.
+The new cumulative PDF is the actual Zenodo reading preview.
+
+The [frozen HTML input and label map](../../html/2026.09.21-zh-normalization-r1/README.md)
+give the existing programme reader exact source/target locations for every
+chapter label. They are integration inputs, not a claim of online HTML coverage.
