@@ -22,7 +22,7 @@ class Page(HTMLParser):
 def main():
     site=Path(sys.argv[1]).resolve();pages={};errors=[];external=set();local_count=0;inventory=[]
     for p in sorted(site.rglob('*')):
-        if not p.is_file():continue
+        if not p.is_file() or '.git' in p.relative_to(site).parts:continue
         raw=p.read_bytes();rel=p.relative_to(site).as_posix()
         inventory.append({'path':rel,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest().upper()})
         if p.suffix in ['.html','.json','.js','.css']:

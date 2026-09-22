@@ -232,6 +232,12 @@ def main():
         rows = e['chapters']
         for i, r in enumerate(rows):
             if args.navigation_only:
+                chapter_path = folder / (r['stem'] + '.html')
+                existing = chapter_path.read_bytes().decode('utf-8')
+                updated, count = re.subn('<footer>.*?</footer>', lambda m: '<footer>' + ui['credit'] + '<br>' + ui['projection'] + '</footer>', existing, flags=re.S)
+                assert count == 1, (lang, r['stem'], 'footer-count', count)
+                if updated != existing:
+                    chapter_path.write_bytes(updated.encode('utf-8'))
                 continue
             if args.repair_fallbacks and prior[lang, r['stem']]['fallback_count'] == 0:
                 assert (folder / (r['stem'] + '.html')).is_file()
@@ -270,9 +276,11 @@ def main():
         inventory[lang]['chapters'] = [{k: v for k, v in r.items() if k != 'raw'} for r in rows]
     landing = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stacks · Read in your language</title><link rel="stylesheet" href="assets/reader.css"></head><body><main class="landing"><div class="eyebrow">Stacks / ∞</div><h1>Read in your language.<br>阅读 · 読む · 읽기 · Lire</h1><div class="cards">'
     for lang, e in ed.items():
+        if lang == 'en':
+            landing += '<a class="card" href="https://stacks.math.columbia.edu/"><h2>English · Official</h2><p>The official, continuously maintained Stacks Project. Separate from these unofficial editions.</p><span>Read upstream →</span></a>'
         ui = I18N[lang]
         landing += '<a class="card" href="' + lang + '/index.html" lang="' + ui['lang'] + '"><h2>' + ui['name'] + '</h2><p>' + ui['intro'] + '</p><span>' + ui['read'] + ' →</span></a>'
-    landing += '<a class="card" href="https://stacks.math.columbia.edu/"><h2>English · Official</h2><p>The official, continuously maintained Stacks Project. Separate from these unofficial editions.</p><span>Read upstream →</span></a></div><footer><a href="https://kokunoyumeto.github.io/program-matematika-indonesia/en/courses/D100/reader/">Algebraic Geometry Bridge · English</a> · <a href="https://kokunoyumeto.github.io/program-matematika-indonesia/">Program matematika</a><p><a href="reader-editable-source.zip">HTML + LaTeX source / 网页与源码 / ウェブ・ソース / 웹·소스 / Sources web</a> · <a href="renderer/README.md">Rebuild / 重建 / 再生成 / 재생성 / Reconstruire</a> · <a href="renderer/authority/COPYING">GFDL</a></p><p>Unofficial reader / 非官方阅读器 / 非公式リーダー / 비공식 읽기 / Lecteur non officiel. HTML: OpenAI Codex — GPT-6 Astra, Ultra effort.</p></footer></main></body></html>'
+    landing += '</div><footer><a href="https://kokunoyumeto.github.io/program-matematika-indonesia/en/courses/D100/reader/">Algebraic Geometry Bridge · English</a> · <a href="https://kokunoyumeto.github.io/program-matematika-indonesia/">Program matematika</a><p><a href="reader-editable-source.zip">HTML + LaTeX source / 网页与源码 / ウェブ・ソース / 웹·소스 / Sources web</a> · <a href="renderer/README.md">Rebuild / 重建 / 再生成 / 재생성 / Reconstruire</a> · <a href="renderer/authority/COPYING">GFDL</a></p><p>Unofficial reader / 非官方阅读器 / 非公式リーダー / 비공식 읽기 / Lecteur non officiel.</p><p>Translations / 翻译 / 翻訳 / 번역 / Traductions : OpenAI Codex — GPT-5.6 Sol.</p><p>HTML reader / 网页阅读器 / ウェブリーダー / 웹 리더 / Lecteur HTML : OpenAI Codex — GPT-6 Astra, Ultra effort.</p></footer></main></body></html>'
     (out / 'index.html').write_text(landing, encoding='utf-8')
     (out / '.nojekyll').write_text('')
     jwrite(out / 'editions.json', inventory)

@@ -25,5 +25,10 @@ formula rendering, mathematical claim or translation choice correct.
 
 Source licence: GFDL 1.2 or later; see `authority/COPYING` and original editions.
 HTML adapter and navigation: OpenAI Codex — GPT-6 Astra, Ultra effort.
-Earlier translation and AI-editing models are disclosed in each source edition.
+Translations: OpenAI Codex — GPT-5.6 Sol. Translation effort levels and later
+normalization/correction provenance remain recorded separately in each edition.
+翻译：OpenAI Codex — GPT-5.6 Sol。网页阅读器：GPT-6 Astra，Ultra effort。
+翻訳：OpenAI Codex — GPT-5.6 Sol。ウェブリーダー：GPT-6 Astra、Ultra effort。
+번역: OpenAI Codex — GPT-5.6 Sol. 웹 리더: GPT-6 Astra, Ultra effort.
+Traductions : OpenAI Codex — GPT-5.6 Sol. Lecteur HTML : GPT-6 Astra, Ultra effort.
 There has been no expert human review implied by this interface.
