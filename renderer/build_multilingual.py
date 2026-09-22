@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent
 AUTH = ROOT / 'authority'
 PANDOC = shutil.which('pandoc') or str(Path.home() / 'AppData/Local/Pandoc/pandoc.exe')
 I18N = json.loads((ROOT / 'locales.json').read_bytes())
+LIBRARY_URL = 'https://kokunoyumeto.github.io/program-matematika-indonesia/library/'
+LIBRARY_LABELS = {'zh': '数学资料库（英文界面）', 'ja': '数学ライブラリ（英語）', 'ko': '수학 자료실(영어)', 'fr': 'Bibliothèque mathématique (interface anglaise)', 'en': 'Mathematics Library'}
 UPSTREAM = 'a04446e57ec1fbc252a871afcec7752fb2807b14'
 VERBATIM = re.compile('\\\\begin\\{verbatim\\*?\\}.*?\\\\end\\{verbatim\\*?\\}|\\\\verb\\*?([^A-Za-z\\s]).*?\\1', re.S)
 
@@ -161,6 +163,13 @@ def macros():
             found[m[1]] = m[2]
     return found
 
+def library_link(lang):
+    return '<a class="library-return" href="' + LIBRARY_URL + '">' + LIBRARY_LABELS[lang] + '</a>'
+
+def library_landing():
+    labels = ' / '.join(('<span lang="' + I18N[lang]['lang'] + '">' + LIBRARY_LABELS[lang] + '</span>' for lang in ['en', 'zh', 'ja', 'ko', 'fr']))
+    return '<nav class="tools"><a class="library-return" href="' + LIBRARY_URL + '">' + labels + '</a></nav>'
+
 def header(lang, stem, all_editions, prefix='../'):
     ui = I18N[lang]
     links = []
@@ -168,7 +177,7 @@ def header(lang, stem, all_editions, prefix='../'):
         exists = any((c['stem'] == stem for c in e['chapters'])) if stem else False
         route = f'{prefix}{code}/{stem}.html' if exists else f'{prefix}{code}/index.html'
         links.append(f'''<a data-language="{code}" data-chapter="{(stem if exists else '')}" class="{('current' if code == lang else '')}" href="{route}" lang="{I18N[code]['lang']}">{I18N[code]['name']}</a>''')
-    return '<header><a class="brand" href="' + prefix + 'index.html">Stacks / ∞</a><nav class="languages">' + ''.join(links) + '</nav></header>'
+    return '<header><a class="brand" href="' + prefix + 'index.html">Stacks / ∞</a><nav class="languages">' + ''.join(links) + library_link(lang) + '</nav></header>'
 
 def page(lang, title, body, sidebar, stem, all_editions, math=True):
     ui = I18N[lang]
@@ -236,6 +245,9 @@ def main():
                 existing = chapter_path.read_bytes().decode('utf-8')
                 updated, count = re.subn('<footer>.*?</footer>', lambda m: '<footer>' + ui['credit'] + '<br>' + ui['projection'] + '</footer>', existing, flags=re.S)
                 assert count == 1, (lang, r['stem'], 'footer-count', count)
+                if 'class="library-return"' not in updated:
+                    updated, count = re.subn('</nav></header>', lambda m: library_link(lang) + m[0], updated)
+                    assert count == 1, (lang, r['stem'], 'header-count', count)
                 if updated != existing:
                     chapter_path.write_bytes(updated.encode('utf-8'))
                 continue
@@ -274,7 +286,7 @@ def main():
         (folder / 'bibliography.html').write_text(page(lang, ui['bibliography'], '<h1>' + ui['bibliography'] + '</h1>' + bibliography_html(bib), sidebar(e, ui, ''), '', ed), encoding='utf-8')
         inventory[lang] = {k: v for k, v in e.items() if k != 'chapters'}
         inventory[lang]['chapters'] = [{k: v for k, v in r.items() if k != 'raw'} for r in rows]
-    landing = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stacks · Read in your language</title><link rel="stylesheet" href="assets/reader.css"></head><body><main class="landing"><div class="eyebrow">Stacks / ∞</div><h1>Read in your language.<br>阅读 · 読む · 읽기 · Lire</h1><div class="cards">'
+    landing = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stacks · Read in your language</title><link rel="stylesheet" href="assets/reader.css"></head><body><main class="landing"><div class="eyebrow">Stacks / ∞</div>' + library_landing() + '<h1>Read in your language.<br>阅读 · 読む · 읽기 · Lire</h1><div class="cards">'
     for lang, e in ed.items():
         if lang == 'en':
             landing += '<a class="card" href="https://stacks.math.columbia.edu/"><h2>English · Official</h2><p>The official, continuously maintained Stacks Project. Separate from these unofficial editions.</p><span>Read upstream →</span></a>'
