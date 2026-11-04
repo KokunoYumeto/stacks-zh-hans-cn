@@ -12,8 +12,7 @@ is complete; terminology, idiom and translation-choice audit remain ongoing.
 2. [Direct cumulative LaTeX - complete text](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.09.21-normalization-r1/00_1_Stacks_Project_zh-Hans-CN_116_Chapters_2026-09-21.tex)
 3. [Complete editable source ZIP and build instructions](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.09.21-normalization-r1/00_2_Stacks_Project_zh-Hans-CN_116_Chapters_2026-09-21_Editable_Source.zip)
 
-[GitHub release](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/tag/zh-hans-cn-2026.09.21-normalization-r1) ·
-[Stable Chinese concept DOI](https://doi.org/10.5281/zenodo.22060287)
+[GitHub release](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/tag/zh-hans-cn-2026.09.21-normalization-r1)
 
 ## Evidence and expert review
 
