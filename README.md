@@ -1,32 +1,57 @@
 # Stacks Project 简体中文译本
 
-英文 Stacks Project（固定版本 `a04446e57ec1fbc252a871afcec7752fb2807b14`）全部 116 章的简体中文译本（zh-Hans-CN），包括完整 PDF（5,906 页）、完整累计 LaTeX、可编辑源码和在线阅读版。Stacks Project 是关于代数叠及定义代数叠所需的代数几何的开放教材与参考著作。
+[Stacks Project](https://stacks.math.columbia.edu/) 是一部开放的参考著作，讲述代数叠以及定义代数叠所需的代数几何。这里是它的完整简体中文译本：116 章、
+术语索引和参考文献，共 5972 页，依据英文原书 2026 年 12 月 17 日的修订 [`c304430680`](https://github.com/stacks/stacks-project/tree/c304430680067bbf297f5de395d173e0d2e42e3a)。
 
-[直接在线阅读全部 116 章](https://kokunoyumeto.github.io/stacks-zh-hans-cn/zh/index.html) · [切换语言与版本](https://kokunoyumeto.github.io/stacks-zh-hans-cn/)
+**[阅读全书（PDF）](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.12.23-c304430-r1/Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23.pdf)** · [2026 年 12 月 23 日版](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/tag/zh-hans-cn-2026.12.23-c304430-r1) · [各章源文件](editions/2026-12-23-c304430/src/)
 
-## 制作方式
+译文由人工智能完成。译文与原书有出入时，以英文原书为准。发现错误，请在 [issues](https://github.com/KokunoYumeto/stacks-zh-hans-cn/issues) 指出。
 
-翻译由 AI 完成：OpenAI Codex 模型（GPT-5.6 Sol，Ultra effort）。[翻译选择索引](review/translation-choices/README.md)记录所查文献、原文和译文位置、理由、备选词及不确定性；它目前只覆盖有限的选择，不能作为全书逐词审查的证明。[9 月 21 日的规范化记录](review/releases/2026.09.21-normalization-r1/README.md)区分了 33 项 Brauer 章操作与三项排版修复。`斜域` 是有效同义词，不能被当作数学错误；本章采用有文献依据的编辑偏好 `除环`。源文数学勘误、翻译规范化和新增论述分开记录。本页说明与网页转换由 OpenAI Codex（GPT-6 Astra，Ultra effort）完成；原始翻译和既往修订的制作记录保留在各版证据中。
+## 2026 年 12 月 23 日版的内容
 
-## 现状
+- 12 月 8 日至 17 日，Stacks Project 更正了 74 章，绝大多数是数学上的更正。这些更正都已译入相应的位置：改动 854 处，新增
+  202 处，删去 89 处（[清单](editions/2026-12-23-c304430/CHANGES_2026-12.tsv)）。
+- 同一个术语在全书中只用一个译名。书中定义的 1431 个术语都与全书正文逐一核对过。
+- 引用他章时，给出该章在本书中的标题。正文和公式里残留的英文词语已经译出。英文原书中有十三处引用的章名与编号不符，译本
+  已改指正确的位置（[清单](editions/2026-12-23-c304430/REFERENCES_CORRECTED.tsv)）。
+- 书末新增两个附录：术语表列出 333 个主要术语，注明 Stacks Project 的标签和所见的中文文献；记号与约定说明全书的记号和翻译中的
+  选择。索引把每个有定义的术语与英文原词并列。
 
-116 章均已译出，但全部措辞的规范化和全面的人工专家审校尚未完成，译文中可能仍有错误。欢迎代数几何领域专家提出勘误和翻译建议。
+PDF 编译无错误，引用全部解析，没有缺字。
 
-## 内容
+## 下载
 
-1. [完整 PDF（5,906 页）](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.09.21-normalization-r1/00_0_Stacks_Project_zh-Hans-CN_116_Chapters_2026-09-21.pdf)
-2. [完整累计 LaTeX（直接下载）](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.09.21-normalization-r1/00_1_Stacks_Project_zh-Hans-CN_116_Chapters_2026-09-21.tex)
-3. [完整可编辑源码与编译说明](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.09.21-normalization-r1/00_2_Stacks_Project_zh-Hans-CN_116_Chapters_2026-09-21_Editable_Source.zip)
-4. [历次公开版本](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases)
+| 文件 | 内容 |
+|---|---|
+| [Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23.pdf](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.12.23-c304430-r1/Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23.pdf) | 全书 |
+| [Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23.tex](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.12.23-c304430-r1/Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23.tex) | 全书的单个 LaTeX 文件 |
+| [Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23_source.zip](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.12.23-c304430-r1/Stacks_Project_zh-Hans-CN_116_Chapters_2026-12-23_source.zip) | 各章源文件、书的框架和编译说明 |
+| [CHANGES_2026-12.tsv](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/download/zh-hans-cn-2026.12.23-c304430-r1/CHANGES_2026-12.tsv) | 2026 年 12 月的改动清单（章、陈述、标签、改动前后的英文） |
 
-网页支持章节目录、交叉引用和对应位置的语言切换。AI 整合英文版与这些译本不是同一个数学版本；切换语言不表示不同版本的命题完全相同。网页需要联网加载固定版本的数学排版组件。少数未支持的 TeX 结构保留为代码，原版 PDF 与 LaTeX 仍是核对依据。PDF 尚未加结构标签，13 个旧数学或图表字体子集缺少 ToUnicode；不宣称无障碍支持完备。
+编译方法见[版本说明](editions/2026-12-23-c304430/README.md)。
+
+## 在线阅读
+
+[五种语言的在线版](https://kokunoyumeto.github.io/stacks-reader/)有英文、法文、中文、日文和韩文，并保留原书的标签。它目前还是 2026 年 7 月 28 日的文本，正在更新。
+[较早的中文在线版](https://kokunoyumeto.github.io/stacks-zh-hans-cn/zh/index.html)也是这一文本。
+
+## 以前的版本
+
+- [2026 年 9 月 21 日版](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases/tag/zh-hans-cn-2026.09.21-normalization-r1)，依据 2026 年 7 月 28 日的修订 `a04446e57e`。
+  根目录下的 `src`、`control`、`qa`、`build`、`review` 等文件夹属于这一版。
+- [更早的版本](https://github.com/KokunoYumeto/stacks-zh-hans-cn/releases)。
 
 ## 来源与致谢
 
-- The Stacks project authors，[The Stacks Project](https://stacks.math.columbia.edu/)（[固定版本 `a04446e5`](https://github.com/stacks/stacks-project/tree/a04446e57ec1fbc252a871afcec7752fb2807b14)）。
-- 本译本不是 Stacks Project 官方出版物，也未获其认可。
-- [先前英文说明（历史记录）](README.before-reader-20260922.en.md)。
+- 原书：[Stacks Project](https://stacks.math.columbia.edu/)，Aise Johan de Jong 与 [CONTRIBUTORS](editions/2026-12-23-c304430/CONTRIBUTORS) 所列各位。
+- 最初的译文（2026 年 8 月至 9 月）：OpenAI Codex，GPT-5.6 Sol，推理强度 ultra。
+- 2026 年 12 月 23 日版：改动段落的翻译与复读、术语表和记号附录，Claude Opus 5.6（Anthropic），推理强度 high；方法、译名的统一、排版与检查，
+  Claude Opus 5.6，推理强度 max。
+- 其他语言的译本：[法文](https://github.com/KokunoYumeto/stacks-fr)、[日文](https://github.com/KokunoYumeto/stacks-ja-jp)、[韩文](https://github.com/KokunoYumeto/stacks-ko-kr)。
+
+本译本是独立完成的，并非 Stacks Project 的官方出版物，也未经其认可。
 
 ## 许可证
 
-沿用原作的 GNU Free Documentation License 1.2 或更新版本，无固定章节或封面文字；完整许可见源码包。
+与原书相同：GNU 自由文档许可证（GNU Free Documentation License）1.2 版或任何更新版本，没有固定章节，没有封面文字和封底文字。全文见
+[COPYING](editions/2026-12-23-c304430/COPYING)。
