@@ -32,8 +32,8 @@ PDF 编译无错误，引用全部解析，没有缺字。
 
 ## 在线阅读
 
-[五种语言的在线版](https://kokunoyumeto.github.io/stacks-reader/)有英文、法文、中文、日文和韩文，并保留原书的标签。它目前还是 2026 年 7 月 28 日的文本，正在更新。
-[较早的中文在线版](https://kokunoyumeto.github.io/stacks-zh-hans-cn/zh/index.html)也是这一文本。
+[五种语言的在线版](https://kokunoyumeto.github.io/stacks-reader/)有英文、法文、中文、日文和韩文，并保留原书的标签。自 2026 年 12 月 23 日起，它显示的就是本版的文本（依据 2026 年 12 月 17 日的修订 `c304430680`）。
+[较早的中文在线版](https://kokunoyumeto.github.io/stacks-zh-hans-cn/zh/index.html)仍是 2026 年 7 月 28 日的文本。
 
 ## 以前的版本
 
